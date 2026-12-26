@@ -67,9 +67,12 @@ export async function fetchLatestRates(base = 'INR', forceRefresh = false) {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(`/api/currency/latest?base=${encodeURIComponent(base)}`, {
-      signal: controller.signal,
-    });
+    const res = await fetch(
+  `https://pocketsaathi2-0.onrender.com/api/currency/latest?base=${encodeURIComponent(base)}`,
+  {
+    signal: controller.signal,
+  }
+);
     clearTimeout(timer);
 
     if (!res.ok) {

@@ -7,8 +7,7 @@
 
 import { formatINR } from '../utils/financeMath.js';
 
-const SENSITIVE_PATTERN = /\b(otp|cvv|atm\s*pin|upi\s*pin|card\s*number|netbanking\s*password|mpin)\b/i;
-
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 function buildLocalReply(question, lang = 'en', calcContext = {}) {
   const q = (question || '').toLowerCase();
 
@@ -205,7 +204,7 @@ export async function checkBackendHealth() {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 2000);
-    const res = await fetch('/api/health', { signal: controller.signal });
+    const res = await fetch('https://pocketsaathi2-0.onrender.com/api/health', { signal: controller.signal });
     clearTimeout(timer);
     if (!res.ok) return { ok: false, geminiConfigured: false };
     return await res.json();
@@ -219,7 +218,7 @@ export async function askPocketSaathiAI({ message, lang = 'en', calcContext = {}
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
-    const res = await fetch('/api/ai/chat', {
+    const res = await fetch('https://pocketsaathi2-0.onrender.com/api/ai/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: controller.signal,
