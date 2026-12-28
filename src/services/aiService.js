@@ -7,7 +7,7 @@
 
 import { formatINR } from '../utils/financeMath.js';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+const SENSITIVE_PATTERN = /\b(otp|cvv|atm\s*pin|upi\s*pin|card\s*number|netbanking\s*password|mpin)\b/i;
 function buildLocalReply(question, lang = 'en', calcContext = {}) {
   const q = (question || '').toLowerCase();
 
@@ -16,7 +16,7 @@ function buildLocalReply(question, lang = 'en', calcContext = {}) {
     return {
       text: `⚠️ Safety Alert! Please NEVER share your OTP, UPI PIN, ATM PIN, CVV, password, or card number with anyone — including PocketSaathi AI or anyone claiming to be a bank.
 
-If someone just asked you for an OTP/PIN:
+If someone just asked you for an OTP/PIN: 
 • Stop immediately and disconnect the call.
 • If money was deducted, call 1930 (National Cyber Crime Helpline) and report at cybercrime.gov.in.`,
       followUps: ['How do UPI scams work?', 'What is the 1930 helpline?'],
@@ -204,7 +204,7 @@ export async function checkBackendHealth() {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 2000);
-    const res = await fetch('https://pocketsaathi2-0.onrender.com/api/health', { signal: controller.signal });
+    const res = await fetch('/api/health', { signal: controller.signal });
     clearTimeout(timer);
     if (!res.ok) return { ok: false, geminiConfigured: false };
     return await res.json();
@@ -218,7 +218,7 @@ export async function askPocketSaathiAI({ message, lang = 'en', calcContext = {}
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
-    const res = await fetch('https://pocketsaathi2-0.onrender.com/api/ai/chat', {
+    const res = await fetch('/api/ai/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: controller.signal,
