@@ -6,7 +6,9 @@
  * Never exposes EXCHANGE_RATE_API_KEY in frontend code.
  * Never presents offline reference estimates as live exchange rates.
  */
-
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || ""
+).replace(/\/+$/, "");
 export const SUPPORTED_CURRENCIES = [
   { code: 'INR', name: 'Indian Rupee', symbol: '₹', flag: '🇮🇳' },
   { code: 'USD', name: 'US Dollar', symbol: '$', flag: '🇺🇸' },
@@ -68,7 +70,7 @@ export async function fetchLatestRates(base = 'INR', forceRefresh = false) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 3500);
     const res = await fetch(
-  `/api/currency/latest?base=${encodeURIComponent(base)}`,
+  `${API_BASE_URL}/api/currency/latest?base=${encodeURIComponent(base)}`,
   {
     signal: controller.signal,
   }
